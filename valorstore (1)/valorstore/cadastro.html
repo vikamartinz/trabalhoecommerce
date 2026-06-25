@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadastro — The Valor Store</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav>
+  <span class="logo">THE VALOR STORE</span>
+  <a href="index.html">Início</a>
+  <a href="sobre.html">Sobre</a>
+  <a href="produtos.html">Produtos</a>
+  <a href="cadastro.html">Cadastro</a>
+  <a href="contato.html">Contato</a>
+</nav>
+
+<main>
+  <h1>Criar <span style="color:#ff4655">Conta</span></h1>
+  <p>Cadastre-se e ganhe 10% OFF no primeiro pedido.</p>
+
+  <form id="form" novalidate style="max-width:460px; margin-top:20px;">
+
+    <label for="nome">Nome completo</label>
+    <input type="text" id="nome" placeholder="João Silva" />
+    <span class="err" id="e-nome">Informe seu nome completo.</span>
+
+    <label for="email">E-mail</label>
+    <input type="email" id="email" placeholder="email@exemplo.com" />
+    <span class="err" id="e-email">E-mail inválido.</span>
+
+    
+
+    <label for="senha">Senha</label>
+    <input type="password" id="senha" placeholder="Mínimo 8 caracteres" />
+    <span class="err" id="e-senha">Mínimo de 8 caracteres.</span>
+
+
+    <label for="nasc">Data de nascimento</label>
+    <input type="date" id="nasc" />
+    <span class="err" id="e-nasc">Você deve ter pelo menos 13 anos.</span>
+
+    <label for="rank">Rank no Valorant</label>
+    <select id="rank">
+      <option value="">Selecione</option>
+      <option>Ferro</option>
+      <option>Bronze</option>
+      <option>Prata</option>
+      <option>Ouro</option>
+      <option>Platina</option>
+      <option>Diamante</option>
+      <option>Ascendente</option>
+      <option>Imortal</option>
+      <option>Radiante</option>
+    </select>
+    <span class="err" id="e-rank">Selecione um rank.</span>
+
+    <div style="display:flex; gap:8px; align-items:flex-start; margin-bottom:14px;">
+      <input type="checkbox" id="termos" style="width:auto; margin:3px 0 0; accent-color:#ff4655;" />
+      <label for="termos" style="font-size:0.85rem; cursor:pointer;">Aceito os Termos de Uso e Política de Privacidade.</label>
+    </div>
+    <span class="err" id="e-termos">Você precisa aceitar os termos.</span>
+
+    <button type="submit" class="btn" style="width:100%; padding:11px;">Criar Conta</button>
+
+  </form>
+
+  <div id="sucesso" style="display:none; background:#1a1a1a; border-left:3px solid #ff4655; padding:16px; max-width:460px; margin-top:16px;">
+    <p style="color:#eee;">✓ Conta criada! Bem-vindo(a), <strong id="nome-ok"></strong>!</p>
+    <p>Use o código <strong style="color:#ff4655;">AGENT10</strong> no checkout.</p>
+  </div>
+</main>
+
+<footer>© 2025 The Valor Store — Não afiliado à Riot Games.</footer>
+
+<script>
+  document.getElementById('cpf').addEventListener('input', function () {
+    this.value = this.value.replace(/\D/g, '')
+      .replace(/(\d{3})(\d)/, '$1.$2')
+      .replace(/(\d{3})(\d)/, '$1.$2')
+      .replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+  });
+
+  function validaCPF(c) {
+    c = c.replace(/\D/g, '');
+    if (c.length !== 11 || /^(\d)\1+$/.test(c)) return false;
+    let s = 0, r;
+    for (let i = 0; i < 9; i++) s += +c[i] * (10 - i);
+    r = (s * 10) % 11; if (r >= 10) r = 0;
+    if (r !== +c[9]) return false;
+    s = 0;
+    for (let i = 0; i < 10; i++) s += +c[i] * (11 - i);
+    r = (s * 10) % 11; if (r >= 10) r = 0;
+    return r === +c[10];
+  }
+
+  function chk(id, eid, ok) {
+    document.getElementById(id).classList.toggle('inv', !ok);
+    document.getElementById(eid).classList.toggle('show', !ok);
+    return ok;
+  }
+
+  document.getElementById('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const nome = document.getElementById('nome').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const cpf = document.getElementById('cpf').value;
+    const senha = document.getElementById('senha').value;
+    const confirma = document.getElementById('confirma').value;
+    const nasc = document.getElementById('nasc').value;
+    const rank = document.getElementById('rank').value;
+    const termos = document.getElementById('termos').checked;
+
+    let ok = true;
+    ok = chk('nome',     'e-nome',    nome.includes(' ') && nome.length >= 3) && ok;
+    ok = chk('email',    'e-email',   /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) && ok;
+    ok = chk('cpf',      'e-cpf',     validaCPF(cpf)) && ok;
+    ok = chk('senha',    'e-senha',   senha.length >= 8) && ok;
+    ok = chk('confirma', 'e-confirma',senha === confirma) && ok;
+    ok = chk('nasc',     'e-nasc',    nasc && (new Date() - new Date(nasc)) / 31557600000 >= 13) && ok;
+    ok = chk('rank',     'e-rank',    !!rank) && ok;
+
+    const et = document.getElementById('e-termos');
+    if (!termos) { et.classList.add('show'); ok = false; } else et.classList.remove('show');
+
+    if (ok) {
+      this.style.display = 'none';
+      document.getElementById('sucesso').style.display = 'block';
+      document.getElementById('nome-ok').textContent = nome.split(' ')[0];
+    }
+  });
+</script>
+</body>
+</html>

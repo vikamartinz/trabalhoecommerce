@@ -1,0 +1,107 @@
+/* ==============================
+   PRODUTOS PAGE
+   ============================== */
+
+.page-header {
+  padding: 80px 80px 60px;
+  border-bottom: 1px solid var(--border);
+  background:
+    radial-gradient(ellipse 60% 80% at 90% 50%, rgba(255,70,85,0.07) 0%, transparent 70%);
+}
+
+.page-header-sub {
+  color: var(--white-dim);
+  margin-top: 12px;
+  font-size: 1rem;
+}
+
+/* VIDEO */
+.video-section {
+  padding: 80px 40px;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+}
+
+.video-wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.video-wrap iframe {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+}
+
+.video-caption {
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--white-dim);
+  margin-top: 16px;
+  font-family: var(--font-ui);
+  letter-spacing: 0.5px;
+}
+
+/* FILTER */
+.products-section {
+  padding: 64px 40px 80px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.filter-bar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 48px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.12);
+  color: var(--white-dim);
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 10px 22px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filter-btn:hover {
+  border-color: var(--red);
+  color: var(--white);
+}
+
+.filter-btn.active {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--white);
+}
+
+/* GRID */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.product-card.hidden { display: none; }
+
+@media (max-width: 1024px) {
+  .products-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .page-header { padding: 60px 20px 40px; }
+  .video-section { padding: 60px 20px; }
+  .products-section { padding: 40px 20px 60px; }
+  .products-grid { grid-template-columns: 1fr; }
+}
